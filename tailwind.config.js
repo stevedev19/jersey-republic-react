@@ -8,6 +8,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Tokens used by ClothingRailHero (values live in src/css/clothing-rail-hero.css)
+        foreground: "rgb(var(--crh-fg) / <alpha-value>)",
+        "muted-foreground": "rgb(var(--crh-muted) / <alpha-value>)",
+        card: "rgb(var(--crh-card) / <alpha-value>)",
+        "card-foreground": "rgb(var(--crh-card-fg) / <alpha-value>)",
+        border: "rgb(var(--crh-border) / <alpha-value>)",
+        ring: "rgb(var(--crh-ring) / <alpha-value>)",
         dark: "#0b0b0c",
         charcoal: "#111214",
         light: "#f4f1ec",

@@ -189,6 +189,16 @@
       "empty": "No active members to show yet.",
       "memberSince": "MEMBER SINCE {{year}}",
       "memberSinceUnknown": "MEMBER"
+    },
+    "rail": {
+      "eyebrow": "On the rail",
+      "title": "Pick one off the rack",
+      "caption": "Hover a jersey to turn it around. Click to take a closer look.",
+      "front": "Front",
+      "back": "Back",
+      "close": "Close",
+      "show": "Show",
+      "cta": "Shop all jerseys"
     }
   },
   "carousel": {

@@ -118,7 +118,10 @@ export default function PausedOrders(props: PausedOrderProps) {
                         className={"order-dish-img"}
                         alt={product.productName || ""}
                       />
-                      <p className="title-dish">{product.productName || t("common.unknownProduct")}</p>
+                      <p className="title-dish">
+                        {product.productName || t("common.unknownProduct")}
+                        {item.itemSize ? ` (${item.itemSize})` : ""}
+                      </p>
                       <Box className="price-box">
                         <p>${item.itemPrice}</p>
                         <img src="/icons/close.svg" alt="" />

@@ -38,6 +38,7 @@ function productToCartItem(product: Product): CartItem {
     name: product.productName,
     price: product.productPrice,
     image: first,
+    size: product.productSize,
   };
 }
 

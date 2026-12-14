@@ -336,6 +336,11 @@
 
 /* Teams trigger — reserve bottom border so hover / open underlines match nav links */
 .brands-mega__trigger {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding-top: 0;
+  line-height: inherit;
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
@@ -361,6 +366,9 @@
 
 .brands-mega__trigger-wrap {
   position: relative;
+  align-items: center;
+  margin-top: 0;
+  padding-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

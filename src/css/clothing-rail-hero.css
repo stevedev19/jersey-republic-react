@@ -1,0 +1,138 @@
+/* Tokens + resets for ClothingRailHero.
+   The project's Tailwind runs without preflight and without shadcn tokens,
+   so they are scoped here to the rail and its detail dialog. */
+[data-slot="clothing-rail-hero"],
+[data-slot="clothing-rail-detail"] {
+  --crh-fg: 11 11 12;          /* ink */
+  --crh-muted: 87 85 79;       /* ink-muted */
+  --crh-card: 255 255 255;
+  --crh-card-fg: 11 11 12;
+  --crh-border: 216 212 204;
+  --crh-ring: 238 106 55;      /* brand orange */
+  --rack-shadow: 0 12px 18px rgba(0, 0, 0, .18);
+  --color-foreground: rgb(var(--crh-fg));
+  --color-muted-foreground: rgb(var(--crh-muted));
+}
+
+/* No `.dark` variant: public/index.html hard-codes <body class="dark"> although the site is light,
+   so `.dark` can't be trusted as a theme signal. The rail and its detail dialog both sit on the
+   light --bg-base background and always use the light tokens above (dark text, white cards). */
+
+[data-slot="clothing-rail-hero"] *,
+[data-slot="clothing-rail-detail"] * {
+  box-sizing: border-box;
+}
+
+[data-slot="clothing-rail-hero"] :is(h2, h3, p, ul),
+[data-slot="clothing-rail-detail"] :is(h2, h3, p, ul) {
+  margin: 0;
+}
+
+[data-slot="clothing-rail-hero"] ul,
+[data-slot="clothing-rail-detail"] ul {
+  padding: 0;
+  list-style: none;
+}
+
+[data-slot="clothing-rail-hero"] button,
+[data-slot="clothing-rail-detail"] button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Tailwind padding utilities must still win over the reset above. */
+[data-slot="clothing-rail-detail"] button.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+[data-slot="clothing-rail-detail"] button.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+[data-slot="clothing-rail-detail"] button.pb-1\.5 { padding-bottom: 0.375rem; }
+
+[data-slot="clothing-rail-hero"] button.bg-foreground { background: rgb(var(--crh-fg)); }
+[data-slot="clothing-rail-hero"] button.bg-foreground\/25 { background: rgb(var(--crh-fg) / 0.25); }
+[data-slot="clothing-rail-hero"] button.bg-foreground\/25:hover { background: rgb(var(--crh-fg) / 0.45); }
+
+.crh-backdrop {
+  background: color-mix(in oklab, var(--bg-base, #fff) 90%, transparent);
+}
+
+@keyframes crh-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.crh-fade-in {
+  animation: crh-fade-in 300ms ease both;
+}
+
+.crh-home-section {
+  padding-top: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+
+[data-slot="clothing-rail-hero"] .crh-stage {
+  width: calc(100% - 2rem);
+  max-width: 1260px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+[data-slot="clothing-rail-hero"][data-mode="rail"] .crh-slot-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--crh-count), minmax(120px, 1fr));
+  justify-items: center;
+}
+
+[data-slot="clothing-rail-hero"][data-mode="rail"] .crh-slot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-slot="clothing-rail-hero"][data-mode="rail"] .crh-garment {
+  left: 50%;
+}
+
+[data-slot="clothing-rail-hero"][data-mode="carousel"] .crh-slot-grid,
+[data-slot="clothing-rail-hero"][data-mode="carousel"] .crh-slot {
+  display: contents;
+}
+
+[data-slot="clothing-rail-hero"][data-mode="carousel"] .crh-garment {
+  left: 0;
+}
+
+[data-slot="clothing-rail-hero"] .crh-garment [data-turn],
+[data-slot="clothing-rail-hero"] .crh-garment [data-face="side"] {
+  filter: drop-shadow(var(--rack-shadow));
+}
+
+[data-slot="clothing-rail-hero"] .crh-price-tag {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  padding: 3px 8px;
+  border: 1px solid rgb(var(--crh-fg) / 0.1);
+  border-radius: 3px;
+  background: rgb(var(--crh-card));
+  color: rgb(var(--crh-card-fg));
+  box-shadow: 0 1px 4px rgb(var(--crh-fg) / 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .crh-fade-in { animation: none; }
+}

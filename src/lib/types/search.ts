@@ -4,4 +4,6 @@ export interface CartItem {
   name: string;
   price: number;
   image: string;
+  /** Selected size, e.g. "M". */
+  size?: string;
 }

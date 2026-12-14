@@ -53,6 +53,7 @@ export default function Basket(props: BasketProps) {
     try {
       handleClose();
       if (!authMember) throw new Error(Messages.error2);
+      if (cartItems.length === 0) return;
 
       const order = new OrderService();
       await order.createOrder(cartItems);
@@ -164,10 +165,12 @@ export default function Basket(props: BasketProps) {
               <div className="jr-cart__list">
                 {cartItems.map((item: CartItem) => {
                   const imagePath = getImageUrl(item.image) || "/img/noimage-list.svg";
-                  const { displayName, size } = parseCartItemName(item.name);
+                  const parsed = parseCartItemName(item.name);
+                  const displayName = parsed.displayName;
+                  const size = item.size || parsed.size;
                   const lineTotal = item.price * item.quantity;
                   return (
-                    <div className="jr-cart__row" key={`${item._id}-${item.name}`}>
+                    <div className="jr-cart__row" key={`${item._id}-${item.size ?? item.name}`}>
                       <img src={imagePath} alt="" className="jr-cart__thumb" />
                       <div className="jr-cart__meta">
                         <p className="jr-cart__name">{displayName}</p>
@@ -189,7 +192,7 @@ export default function Basket(props: BasketProps) {
                             type="button"
                             className="jr-cart__step-btn"
                             aria-label={t("common.increaseQuantity")}
-                            onClick={() => onAdd(item)}
+                            onClick={() => onAdd({ ...item, quantity: 1 })}
                           >
                             +
                           </button>

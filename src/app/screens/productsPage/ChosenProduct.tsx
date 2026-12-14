@@ -470,6 +470,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                         _id: chosenProduct._id,
                         quantity: quantity,
                         name: `${chosenProduct.productName} (${selectedSize})`,
+                        size: selectedSize,
                         price: chosenProduct.productPrice,
                         image:
                           productImages.length > 0

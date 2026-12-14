@@ -140,7 +140,7 @@ export default function ArchiveTopNav(props: ArchiveTopNavProps) {
               {t("nav.roulette")}
             </NavLink>
             <div
-              className="brands-mega__trigger-wrap hidden lg:inline-flex"
+              className="brands-mega__trigger-wrap hidden lg:inline-flex lg:items-center"
               onMouseEnter={openBrandsMega}
               onMouseLeave={scheduleCloseBrandsMega}
             >

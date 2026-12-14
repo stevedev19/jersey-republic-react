@@ -67,6 +67,7 @@ function segmentToCartItem(s: WheelSegment): CartItem {
     name: s.name,
     price: s.price,
     image: first,
+    size: s.product?.productSize,
   };
 }
 

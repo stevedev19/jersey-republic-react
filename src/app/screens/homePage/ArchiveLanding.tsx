@@ -10,6 +10,7 @@ import ActiveUsers from "./ActiveUsers";
 import { HomeNewDropsSection } from "../../components/HomeNewDropsSection";
 import TrustStrip from "../../components/TrustStrip";
 import HeroFeatured from "../../components/HeroFeatured";
+import HomeRailSection from "../../components/HomeRailSection";
 import ArchiveProductCard from "../../components/product/ArchiveProductCard";
 import { retrieveTrendingDishes, retrieveNewDishes } from "./selector";
 import { Product } from "../../../lib/types/product";
@@ -63,6 +64,7 @@ function productToCartItem(product: Product): CartItem {
     name: product.productName,
     price: product.productPrice,
     image: first,
+    size: product.productSize,
   };
 }
 
@@ -172,6 +174,8 @@ export default function ArchiveLanding(props: ArchiveLandingProps) {
         </section>
 
         <TrustStrip />
+
+        <HomeRailSection products={trendingProducts} />
 
         <div className="home-transition-strip" aria-hidden="true" />
 

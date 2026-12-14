@@ -188,6 +188,16 @@
       "empty": "아직 표시할 회원이 없습니다.",
       "memberSince": "{{year}}년 가입",
       "memberSinceUnknown": "회원"
+    },
+    "rail": {
+      "eyebrow": "행거 위의 저지",
+      "title": "마음에 드는 저지를 골라보세요",
+      "caption": "저지에 마우스를 올리면 돌아갑니다. 클릭하면 자세히 볼 수 있어요.",
+      "front": "앞면",
+      "back": "뒷면",
+      "close": "닫기",
+      "show": "보기",
+      "cta": "전체 저지 보기"
     }
   },
   "carousel": {

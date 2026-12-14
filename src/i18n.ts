@@ -16,6 +16,26 @@ function isLanguage(value: unknown): value is Language {
   return typeof value === "string" && (LANGUAGES as readonly string[]).includes(value);
 }
 
+/** `/en` or `/ko` as the first path segment (e.g. localhost:3000/en) picks the language. */
+function readUrlLanguage(): Language | null {
+  const first = window.location.pathname.split("/")[1]?.toLowerCase();
+  return isLanguage(first) ? first : null;
+}
+
+/** A language in the URL wins and is remembered; otherwise the visitor's saved choice; otherwise Korean. */
+function readInitialLanguage(): Language {
+  const fromUrl = readUrlLanguage();
+  if (fromUrl) {
+    try {
+      localStorage.setItem(STORAGE_KEY, fromUrl);
+    } catch {
+      /* ignore */
+    }
+    return fromUrl;
+  }
+  return readSavedLanguage();
+}
+
 function readSavedLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -70,7 +90,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     ko: { translation: ko },
   },
-  lng: readSavedLanguage(),
+  lng: readInitialLanguage(),
   fallbackLng: "en",
   supportedLngs: [...LANGUAGES],
   interpolation: { escapeValue: false },
